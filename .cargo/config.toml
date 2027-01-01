@@ -1,0 +1,20 @@
+# Cargo configuration for the Flydigi B9X (cooler family) Android build.
+#
+# Android SDK/NDK linker paths are intentionally NOT hard-coded here. Provide
+# them through the environment when cross-compiling, for example:
+#   CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=<ndk>/.../aarch64-linux-android26-clang[.cmd]
+#   CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_LINKER=<ndk>/.../armv7a-linux-androideabi26-clang[.cmd]
+#
+# The Windows GNU host target uses rust-lld (bundled with the GNU toolchain)
+# for proc-macros / build scripts without depending on system MinGW or MSVC.
+
+[target.aarch64-linux-android]
+# 16 KiB page-size compatible ELF (required for Android 15+ / targetSdk 35+).
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
+
+[target.armv7-linux-androideabi]
+# 16 KiB page alignment is harmless on 32-bit ARM and keeps both ABIs uniform.
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]
+
+[target.x86_64-pc-windows-gnu]
+linker = "rust-lld"

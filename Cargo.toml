@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/b9x-protocol",
+    "crates/b9x-jni",
+]
+
+# Release profile for the Android cdylib (size-optimised, LTO, stripped, abort
+# on panic). `[profile.test]` overrides in the member crates are ignored at a
+# workspace root; tests stay fast enough with the default dev profile.
+[profile.release]
+opt-level = "s"
+lto = true
+strip = "symbols"
+codegen-units = 1
+panic = "abort"

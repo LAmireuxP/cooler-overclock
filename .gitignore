@@ -1,0 +1,43 @@
+# Rust
+target/
+**/target/
+
+# Build outputs
+build/
+**/build/
+**/.gradle/
+**/.idea/
+**/.cxx/
+**/.kotlin/
+*.iml
+local.properties
+keystore.properties
+.local/
+
+# Signing material
+*.keystore
+*.jks
+*.p12
+*.pem
+*.key
+
+# Binaries / packaged artifacts
+*.apk
+*.aab
+*.so
+*.dll
+*.exe
+*.dylib
+*.a
+*.o
+*.class
+*.dex
+*.jar
+!android/gradle/wrapper/gradle-wrapper.jar
+android/app/src/main/jniLibs/
+
+# Local noise
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

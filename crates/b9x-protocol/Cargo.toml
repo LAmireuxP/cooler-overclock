@@ -1,0 +1,13 @@
+[package]
+name = "b9x-protocol"
+version = "0.1.0"
+edition = "2021"
+description = "Pure-Rust, zero-dependency Flydigi B9X BLE protocol core: codec, state machine, serial command queue and offline simulator"
+license = "MIT OR Apache-2.0"
+publish = false
+
+[lib]
+name = "b9x_protocol"
+path = "src/lib.rs"
+
+[dependencies]
